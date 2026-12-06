@@ -1,5 +1,6 @@
-/// nix-hk's local gate: the same checks `build.yml` runs, before a commit
-/// leaves the machine.
+/// nix-hk's local gate, run before a commit leaves the machine. shellcheck,
+/// actionlint and `check-skips.sh` are also run by `build.yml`; nixfmt and
+/// statix run only here.
 ///
 /// Every command comes from this flake's own devShell (`nix develop`), so the
 /// gate needs no second flake input (V18). The fleet's scaffolded
