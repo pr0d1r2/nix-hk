@@ -1,0 +1,60 @@
+/// nix-hk's local gate: the same checks `build.yml` runs, before a commit
+/// leaves the machine.
+///
+/// Every command comes from this flake's own devShell (`nix develop`), so the
+/// gate needs no second flake input (V18). The fleet's scaffolded
+/// `lefthook.yml` needed the `setting` flake and could never run here
+/// (B10-B13); this file replaces it.
+///
+/// The schema is vendored at `pkl/Config.pkl`, so the gate evaluates with no
+/// network.
+amends "pkl/Config.pkl"
+
+fail_fast = true
+
+/// A skip must be said: a step that silently did not run reads like a pass.
+display_skip_reasons = List("profile-not-enabled", "condition-false")
+
+local gate = new Mapping<String, Step> {
+  ["nixfmt"] {
+    glob = List("**/*.nix")
+    check = "nixfmt --check {{files}}"
+    fix = "nixfmt {{files}}"
+  }
+  ["statix"] {
+    glob = List("**/*.nix")
+    check = "statix check"
+  }
+  ["shellcheck"] {
+    glob = List("scripts/*.sh")
+    check = "shellcheck {{files}}"
+  }
+  ["actionlint"] {
+    glob = List(".github/workflows/*.yml")
+    check = "actionlint {{files}}"
+  }
+  ["skips"] {
+    glob = List(".github/workflows/*.yml", "scripts/check-skips.sh")
+    check = "./scripts/check-skips.sh"
+  }
+}
+
+hooks {
+  // `stash = "git"`: a partly staged file is checked as it will be committed,
+  // not as it looks in the worktree.
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps = gate
+  }
+  ["pre-push"] {
+    steps = gate
+  }
+  ["check"] {
+    steps = gate
+  }
+  ["fix"] {
+    fix = true
+    steps = gate
+  }
+}
