@@ -112,6 +112,13 @@ jobs:
       - name: checkFlags skips still name real tests
         run: ./scripts/check-skips.sh
 
+      # Issue #23: the lock sat on a nixpkgs shipping ruby 3.4.11
+      # (CVE-2026-97229) until the routine pin refresh happened to move past
+      # it. The triaged floors are asserted here on every run; the local gate
+      # does not run this because it needs network (V36, V37).
+      - name: Locked nixpkgs clears triaged security floors
+        run: ./scripts/check-cves.sh
+
   # Does the cache actually have hk? cachix pushes from its post-job step and
   # logs push failures without failing the job -- a 403 from an unauthorized
   # token reads as a green build over an empty cache. So this runs after the
