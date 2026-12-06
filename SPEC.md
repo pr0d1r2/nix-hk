@@ -146,7 +146,7 @@ nixpkgs-lock ──> nix-hk ──┐
 - V33: libgit2 vendored. ⊥ `LIBGIT2_NO_VENDOR`, ⊥ `libgit2` ∈ buildInputs. If a future pin ships libgit2 satisfying `libgit2-sys` req, switching = deliberate change + measured, ⊥ assumed
 - V34: `buildInputs`/`nativeBuildInputs` ≡ measured need. ∀ entry ! justified by a build failure without it. ⊥ copy upstream recipe unverified
 - V35: `main` build → ∀ tier-1 path ∈ cachix, asserted by querying `<hash>.narinfo` ≡ 200 from a **separate job** (`needs: build`). `cachix-action` pushes in its POST step & logs 403/failures WITHOUT failing the job ∴ neither a green build nor a green push step is evidence of a populated cache
-- V36: local gate = `hk.pkl` (schema vendored `pkl/Config.pkl`, ⊥ network). Steps ≡ `build.yml`'s cheap checks: nixfmt, statix, shellcheck `scripts/*.sh`, actionlint, `check-skips.sh`. ∀ step cmd ∈ this flake's devShell ∴ ⊥ 2nd input (V18). ⊥ `lefthook.yml`, ⊥ scaffolded `ci.yml` (B10-B13). `hk check --all` green on `main`
+- V36: local gate = `hk.pkl` (schema vendored `pkl/Config.pkl`, ⊥ network). Steps: shellcheck `scripts/*.sh`, actionlint, `check-skips.sh` (∩ `build.yml`) + nixfmt, statix (local only, ⊥ CI). ∀ step cmd ∈ this flake's devShell ∴ ⊥ 2nd input (V18). ⊥ `lefthook.yml`, ⊥ scaffolded `ci.yml` (B10-B13). `hk check --all` green on `main`
 
 ## §T tasks
 
