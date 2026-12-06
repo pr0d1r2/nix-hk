@@ -59,6 +59,9 @@
             (pkgs.callPackage ./pkgs/hk/package.nix { })
             pkgs.nixfmt
             pkgs.statix
+            # hk.pkl's steps (the same checks build.yml runs).
+            pkgs.shellcheck
+            pkgs.actionlint
           ];
         };
       });
