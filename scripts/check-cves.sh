@@ -29,10 +29,19 @@ floors=(
 )
 
 # version_ge A B: true when A >= B, comparing dot-separated numeric fields.
-# No mapfile, no `sort -V`: this has to run on a developer's Mac (bash 3.2,
-# BSD sort) as well as on the Linux runner.
+# Both strings must be dot-separated numbers only; anything else (prerelease
+# suffix, error text, empty) is rejected nonzero so the caller fails the
+# floor. No mapfile, no `sort -V`: this has to run on a developer's Mac
+# (bash 3.2, BSD sort) as well as on the Linux runner.
 version_ge() {
   a="$1" b="$2"
+  re='^[0-9]+(\.[0-9]+)*$'
+  for v in "$a" "$b"; do
+    [[ "$v" =~ $re ]] || {
+      echo "version_ge: unsupported version '$v'" >&2
+      return 1
+    }
+  done
   while :; do
     [ "$a" = "$b" ] && return 0
     a1="${a%%.*}" b1="${b%%.*}"
