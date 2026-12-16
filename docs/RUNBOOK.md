@@ -54,6 +54,29 @@ scripts/bump-hk.sh --force   # re-resolve hashes for the current version
 Clean tree afterwards means the hashes still reproduce. A diff means something
 moved that should not have — investigate before assuming the script is wrong.
 
+## A CVE lands in the pin
+
+Nothing else in this repo asks what versions the locked nixpkgs actually
+ships. `scripts/check-cves.sh` does, by asserting a floor per triaged CVE
+(ruby 3.4.12 for CVE-2026-97229 and brotli 1.2.1, from issue #23) against the
+rev `flake.lock` resolves to. The `lint` job runs it on every CI run; the
+local `hk.pkl` gate does not, because the check needs network (SPEC V36).
+
+When a new CVE is triaged:
+
+1. Append a floor row to `scripts/check-cves.sh` — never lower an existing
+   one. The rows are ratchets.
+2. If the current pin already clears the floor, nothing else to do: the lint
+   job enforces it from then on.
+3. If it does not, the lint job stays red until the lock moves — refresh
+   `nixpkgs-lock` (step 1 of the bump order above) or wait for the
+   pin-refresh loop. Red-until-fixed is the point: a floor that CI can pass
+   while violated is not a floor.
+
+A floor row whose attribute no longer evaluates (renamed or dropped in
+nixpkgs, or a new major line) fails loudly. Re-triage and update the row in
+the same PR that moves the pin.
+
 ## rustc moves
 
 The toolchain is whatever the pinned nixpkgs ships; there is no rust-overlay and
