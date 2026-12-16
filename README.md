@@ -1,5 +1,11 @@
 # nix-hk
 
+<!-- hallucinogen:autonomy-disclaimer start -->
+> Read [LLM-DISCLAIMER](docs/LLM-DISCLAIMER.md) first. This repository is
+> tended by an autonomous loop, and that file says what the loop may do here,
+> what it may not, and what to check before trusting anything in this tree.
+<!-- hallucinogen:autonomy-disclaimer end -->
+
 [`hk`](https://hk.jdx.dev) 2.8.1 as a Nix flake, built against the same nixpkgs
 the rest of the pr0d1r2 fleet pins, and served prebuilt from cachix.
 
