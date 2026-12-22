@@ -31,7 +31,7 @@ to prevent.
 Detected, not automated. `upstream.yml` polls `jdx/hk` at 06:20 daily;
 `scripts/bump-hk.sh` resolves both hashes and builds, and the job goes red
 naming the new version. No workflow here opens PRs. Make the bump by hand:
-run `scripts/bump-hk.sh` locally, commit, open the PR. CI on that PR is
+run `nix run .#bump` locally, commit, open the PR. CI on that PR is
 confirmation, not discovery.
 
 Three things the script cannot check, worth doing by hand on the PR:
@@ -48,7 +48,7 @@ Three things the script cannot check, worth doing by hand on the PR:
 To exercise the machinery without waiting for a release:
 
 ```sh
-scripts/bump-hk.sh --force   # re-resolve hashes for the current version
+nix run .#bump -- --force   # re-resolve hashes for the current version
 ```
 
 Clean tree afterwards means the hashes still reproduce. A diff means something

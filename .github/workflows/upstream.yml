@@ -37,13 +37,16 @@ jobs:
 
       # `shell: bash` runs with pipefail; the default `bash -e {0}` does not, so
       # a failed bump (a build that does not pass) exited with tee's 0, the job
-      # went green and nothing was reported (B8).
+      # went green and nothing was reported (B8). Exit 3 = already current.
       - name: Bump to latest upstream tag
         id: bump
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./scripts/bump-hk.sh | tee -a "$GITHUB_OUTPUT"
+        run: |
+          rc=0
+          nix run .#bump | tee -a "$GITHUB_OUTPUT" || rc=$?
+          [ "$rc" -eq 0 ] || [ "$rc" -eq 3 ]
 
       # Red, not a PR: the bump is made by hand or by the loop, where review
       # happens. The message says exactly what to run.
@@ -52,5 +55,5 @@ jobs:
         env:
           V: ${{ steps.bump.outputs.NEW_VERSION }}
         run: |
-          echo "::error::hk $V is released and builds here; bump with scripts/bump-hk.sh, then update README.md and SPEC.md §G"
+          echo "::error::hk $V is released and builds here; bump with nix run .#bump, then update README.md and SPEC.md §G"
           exit 1

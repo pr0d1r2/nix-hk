@@ -72,6 +72,26 @@ nix build github:pr0d1r2/nix-hk#hk
 nix run   github:pr0d1r2/nix-hk#hk -- --version   # hk 2.8.1
 ```
 
+## Bumping upstream
+
+```
+nix run .#bump            # bump if upstream is newer
+nix run .#bump -- --force # re-resolve hashes for the current version
+```
+
+Self-contained: the app carries `gh`, `nix` and the rest. The only thing it
+needs from the environment is `GH_TOKEN` for the release lookup. Run it from a
+checkout; it edits `pkgs/hk/package.nix` in place and never commits, branches
+or opens a PR.
+
+- stdout: `NEW_VERSION=<v>`, printed only when the version moved. Diagnostics
+  go to stderr.
+- exit `0`: bumped. exit `3`: already current (also `--force` with an
+  unchanged version, after re-resolving hashes). Any other code: error.
+
+The packaging in this repository is MIT licensed ([LICENSE](LICENSE)); `hk`
+itself is MIT licensed by its authors.
+
 ## Binary cache
 
 ```

@@ -45,6 +45,29 @@
         }
       );
 
+      # `nix run .#bump [-- --force]`: the upstream bump with its own tools.
+      # Contract is documented in README.md and scripts/bump-hk.sh.
+      apps = forAllSystems (pkgs: {
+        bump = {
+          type = "app";
+          program = pkgs.lib.getExe (
+            pkgs.writeShellApplication {
+              name = "bump-hk";
+              runtimeInputs = [
+                pkgs.gh
+                pkgs.git
+                pkgs.nix
+                pkgs.gnused
+                pkgs.gawk
+                pkgs.coreutils
+              ];
+              text = builtins.readFile ./scripts/bump-hk.sh;
+            }
+          );
+          meta.description = "Bump pkgs/hk to the latest upstream release";
+        };
+      });
+
       overlays.default = final: _prev: {
         hk = final.callPackage ./pkgs/hk/package.nix { };
       };
