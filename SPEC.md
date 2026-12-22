@@ -2,7 +2,7 @@
 
 ## §G goal
 
-Deliver current `hk` (v2.8.1) to **nixos 26.05** systems. 26.05 ships ⊥ hk (init landed master after branch-off) ∴ this repo IS the 26.05 hk provider.
+Deliver current `hk` (v2.18.0) to **nixos 26.05** systems. 26.05 ships ⊥ hk (init landed master after branch-off) ∴ this repo IS the 26.05 hk provider.
 
 Nix flake build for aarch64-darwin, x86_64-linux, aarch64-linux; push to cachix `pr0d1r2`; consumed prebuilt (`itok`, `microlith`, future, any 26.05 host), ⊥ local compile.
 
@@ -12,7 +12,7 @@ Built w/ rustc from same 26.05 pin (1.95.0) ∴ ∀ pr0d1r2 Rust repo → identi
 
 ### upstream hk
 
-- src: `github:jdx/hk` tag `v2.8.1` (released 2026-10-23). 1.x held at 1.58.1 until 2026-10-17 bc 2.0 removed v1 config = fleet-wide `hk.pkl` migration (#7). Moved bc per-repo state (jdx/hk#1705, fixes #1703) ships ONLY ∈ 2.7.0, ⊥ 1.x backport.
+- src: `github:jdx/hk` tag `v2.18.0`. 1.x held at 1.58.1 until 2026-10-17 bc 2.0 removed v1 config = fleet-wide `hk.pkl` migration (#7). Moved bc per-repo state (jdx/hk#1705, fixes #1703) ships ONLY ∈ 2.7.0, ⊥ 1.x backport.
 - 2.x evaluator (embedded `pklr`) = strict as `pkl` CLI. 1.58.1 accepted invalid Pkl: `///` doc comment before a mapping entry, `\`` escape. Consumers carrying those break on bump ∴ consumer PR fixes them (T47).
 - 2.x stages fixed files ONLY ∈ `pre-commit`. `hk fix` & custom hooks ⊥ stage unless `stage = true`.
 - per-repo state (2.7.0): `output.log` + `hk.log` ∈ `<git-dir>/hk/`, patches ∈ `<common-git-dir>/hk/patches/`; `core.sharedRepository` or outside repo → platform state dir. `HK_STATE_DIR` set → ALL state there (old behaviour).
@@ -86,7 +86,7 @@ nixpkgs-lock ──> nix-hk ──┐
     nixpkgs.follows = "nixpkgs-lock/nixpkgs";
   };
   ```
-- flake: `packages.<sys>.hk` → hk 2.8.1 derivation
+- flake: `packages.<sys>.hk` → hk 2.18.0 derivation
 - flake: `packages.<sys>.default` ≡ `packages.<sys>.hk`
 - flake: `overlays.default` → adds `pkgs.hk`
 - flake: `checks.<sys>.hk` → build + test suite
@@ -104,13 +104,13 @@ nixpkgs-lock ──> nix-hk ──┐
 - env: `CACHIX_AUTH_TOKEN` ! set in repo secrets. ! **per-cache token w/ WRITE** on `pr0d1r2` (`app.cachix.org/cache/pr0d1r2/settings/authtokens`), ⊥ personal token. Wrong scope → `403 You're not authorized to access binary cache pr0d1r2`, push fails, job stays green
 - ⊥ workflow pushes a branch or opens a PR. repo setting "Allow GitHub Actions to create and approve pull requests" OFF by intent; bumps arrive by hand or from the loop (B9)
 - cmd: `nix build .#hk` → `result/bin/hk`
-- cmd: `nix run .#hk -- --version` → stdout `hk 2.8.1`
+- cmd: `nix run .#hk -- --version` → stdout `hk 2.18.0`
 - cmd: `nix flake check --all-systems` → exit 0. Bare `nix flake check` ⊥ sufficient: silently omits systems the runner ⊥ build (`warning: The check omitted these incompatible systems: …`) ∴ tier-2 rots green
 - ci: `.github/workflows/build.yml` matrix {ubuntu-24.04, ubuntu-24.04-arm, macos-latest}
 
 ## §V invariants
 
-- V1: `nix run .#hk -- --version` → contains `2.8.1`
+- V1: `nix run .#hk -- --version` → contains `2.18.0`
 - V2: ∀ sys ∈ {aarch64-darwin, x86_64-linux, aarch64-linux} → `packages.<sys>.hk` evals & builds
 - V3: `srcHash` & `cargoHash` = real literal sha256. ⊥ `lib.fakeHash` on `main`
 - V4: `flake.lock` committed & `nix flake check` pass in CI
