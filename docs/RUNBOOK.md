@@ -48,7 +48,7 @@ Three things the script cannot check, worth doing by hand on the PR:
 To exercise the machinery without waiting for a release:
 
 ```sh
-nix run .#bump -- --force   # re-resolve hashes for the current version
+nix run .#bump -- --force   # resolve the latest release, even if it equals current
 ```
 
 Clean tree afterwards means the hashes still reproduce. A diff means something

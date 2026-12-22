@@ -76,7 +76,7 @@ nix run   github:pr0d1r2/nix-hk#hk -- --version   # hk 2.8.1
 
 ```
 nix run .#bump            # bump if upstream is newer
-nix run .#bump -- --force # re-resolve hashes for the current version
+nix run .#bump -- --force # resolve the latest release, even if it equals current
 ```
 
 Self-contained: the app carries `gh`, `nix` and the rest. The only thing it
