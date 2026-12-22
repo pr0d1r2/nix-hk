@@ -10,11 +10,17 @@
 #   scripts/bump-hk.sh           # bump if upstream is newer
 #   scripts/bump-hk.sh --force   # re-resolve hashes for the current version
 #
-# Writes pkgs/hk/package.nix in place. Prints NEW_VERSION=... on stdout when
-# something changed, so CI can decide whether to open a PR.
+# Also exposed as `nix run .#bump [-- --force]`, which supplies gh, nix and
+# friends itself; only GH_TOKEN is needed from the environment.
+#
+# Contract: edits pkgs/hk/package.nix in place, never commits or branches.
+# Prints NEW_VERSION=<v> on stdout only when the version moved; diagnostics go
+# to stderr. Exit codes: 0 = bumped, 3 = already current, anything else = error.
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+# Work on the checkout the caller is in, not the script location: under
+# `nix run` the script lives in the store.
+cd "$(git rev-parse --show-toplevel)"
 pkg=pkgs/hk/package.nix
 force=false
 [ "${1:-}" = "--force" ] && force=true
@@ -30,7 +36,7 @@ echo "current=$current latest=$latest force=$force" >&2
 
 if [ "$current" = "$latest" ] && [ "$force" = false ]; then
   echo "already current" >&2
-  exit 0
+  exit 3
 fi
 
 # srcHash first: cheap, and a wrong one fails before we spend a build on it.
@@ -76,6 +82,7 @@ nix build .#hk --no-link
 # make CI open a PR bumping 1.55.0 to 1.55.0.
 if [ "$current" = "$latest" ]; then
   echo "hashes re-resolved for $latest, version unchanged" >&2
+  exit 3
 else
   echo "NEW_VERSION=$latest"
 fi
