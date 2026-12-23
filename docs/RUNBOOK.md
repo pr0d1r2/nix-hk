@@ -68,7 +68,7 @@ Each consumer's CI should enforce V32 by running `scripts/check-rust-version.sh`
 (copied or fetched from this repo) inside its devShell:
 
 ```sh
-./check-rust-version.sh Cargo.toml "$(rustc --version | cut -d' ' -f2)"
+./scripts/check-rust-version.sh Cargo.toml "$(rustc --version | cut -d' ' -f2)"
 ```
 
 A consumer sitting on a `rust-version` higher than the pinned rustc is the
