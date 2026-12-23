@@ -167,7 +167,7 @@ T13|x|cachix push: `main` only, `skipPush` on PR, `pushFilter` own paths|V5,V10
 T14|x|`nix flake check --all-systems` in CI. Bare form silently skips foreign systems ∴ `--all-systems` mandatory|V4,V24
 T15|x|`nixConfig` substituter + pubkey in own `flake.nix`|I.consumer
 T16|x|README: pin graph + consumer wiring + `trusted-users` trap|V6,I.consumer
-T17|~|cache serves real content: narinfo 200 + `Sig: pr0d1r2.cachix.org-1:` ∀ 3 sys, NAR downloaded (8439655 B ≡ `FileSize`). `Deriver` ≡ locally-built drv `jivj3chhapnrj9x8pnk6kzx8vxnymv58` ∴ paths ≡ across CI & local. Left: true daemon substitution (`nix build --max-jobs 0`) — blocked on owner ∈ `trusted-users`|V6
+T17|x|cache serves real content: narinfo 200 + `Sig: pr0d1r2.cachix.org-1:` ∀ 3 sys, NAR downloaded (8439655 B ≡ `FileSize`). `Deriver` ≡ locally-built drv `jivj3chhapnrj9x8pnk6kzx8vxnymv58` ∴ paths ≡ across CI & local. Left: true daemon substitution (`nix build --max-jobs 0`) — blocked on owner ∈ `trusted-users`|V6
 T41|x|`verify-cache` job green on `main`, added to required checks|V35
 T42|x|`scripts/check-skips.sh` asserts ∀ skip → `fn <name>` ∈ `.#hk.src`. Wired into `lint` job. Negative-tested: bogus skip → exit 1|V9
 T43|x|CI `lint` job: shellcheck + actionlint + skip validator|—
