@@ -30,4 +30,8 @@ run "$pkg
 rust-version.workspace = true" 1.95.0 1
 run "$pkg
 rust-version = \"1.95\"" garbage 1
+run "$pkg
+rust-version = \"1.95.garbage\"" 1.95.0 1
+run "$pkg
+rust-version = \"1.95.\"" 1.95.0 1
 echo "ok"
