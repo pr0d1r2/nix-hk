@@ -50,4 +50,8 @@ run "[workspace.package]
 rust-version = \"1.95\"
 $pkg
 rust-version = \"1.95\"" 1.95.0 0
+run "[ package ]
+rust-version = \"1.95\"" 1.95.0 0
+run "[\"package\"]
+rust-version = \"1.95\"" 1.95.0 0
 echo "ok"
