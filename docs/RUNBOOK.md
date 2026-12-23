@@ -64,6 +64,13 @@ When the minor changes, `.github/workflows/build.yml` needs its `1.95.*` case
 updated in the same PR — otherwise the assert fails, which is the point. Then
 `itok` and `microlith` need matching `rust-version` values (V32), in bump order.
 
+Each consumer's CI enforces V32 by running `scripts/check-rust-version.sh`
+(copied or fetched from this repo) inside its devShell:
+
+```sh
+./check-rust-version.sh Cargo.toml "$(rustc --version | cut -d' ' -f2)"
+```
+
 A consumer sitting on a `rust-version` higher than the pinned rustc is the
 failure this fleet already had once: it is not a build error, it is a manifest
 claim nobody was checking.
