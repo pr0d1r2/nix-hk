@@ -22,7 +22,7 @@ fi
 manifest="$1"
 rustc_ver="$2"
 
-minor() { printf '%s' "$1" | sed -n 's/^\([0-9][0-9]*\.[0-9][0-9]*\)\(\..*\)\{0,1\}$/\1/p'; }
+minor() { printf '%s' "$1" | sed -n 's/^\([0-9][0-9]*\.[0-9][0-9]*\)\(\.[0-9][0-9]*\)\{0,1\}$/\1/p'; }
 
 declared="$(sed -n 's/^rust-version[[:space:]]*=[[:space:]]*"\([^"]*\)".*$/\1/p' "$manifest" | head -n 1)"
 if [ -z "$declared" ]; then
