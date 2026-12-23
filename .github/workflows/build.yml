@@ -112,6 +112,11 @@ jobs:
       - name: checkFlags skips still name real tests
         run: ./scripts/check-skips.sh
 
+      # The consumer-side rust-version gate (V32, T26/T27) ships from here;
+      # keep it honest.
+      - name: rust-version gate self-test
+        run: ./scripts/test-check-rust-version.sh
+
   # Does the cache actually have hk? cachix pushes from its post-job step and
   # logs push failures without failing the job -- a 403 from an unauthorized
   # token reads as a green build over an empty cache. So this runs after the
