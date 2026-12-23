@@ -24,7 +24,21 @@ rustc_ver="$2"
 
 minor() { printf '%s' "$1" | sed -n 's/^\([0-9][0-9]*\.[0-9][0-9]*\)\(\.[0-9][0-9]*\)\{0,1\}$/\1/p'; }
 
-declared="$(sed -n 's/^rust-version[[:space:]]*=[[:space:]]*"\([^"]*\)".*$/\1/p' "$manifest" | head -n 1)"
+# Only the [package] table counts (not [workspace.package]); the value may be
+# indented and double- or single-quoted. `rust-version.workspace = true` does
+# not match, so an inherited value leaves `declared` empty.
+declared="$(awk '
+  /^[[:space:]]*\[/ { in_pkg = ($0 ~ /^[[:space:]]*\[package\][[:space:]]*(#.*)?$/); next }
+  in_pkg && /^[[:space:]]*rust-version[[:space:]]*=/ {
+    line = $0
+    sub(/^[^=]*=[[:space:]]*/, "", line)
+    q = substr(line, 1, 1)
+    if (q == "\"" || q == "\047") {
+      rest = substr(line, 2)
+      end = index(rest, q)
+      if (end > 0) { print substr(rest, 1, end - 1); exit }
+    }
+  }' "$manifest")"
 if [ -z "$declared" ]; then
   echo "::error::no literal rust-version in $manifest (V32)" >&2
   exit 1

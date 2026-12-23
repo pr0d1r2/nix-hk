@@ -34,4 +34,20 @@ run "$pkg
 rust-version = \"1.95.garbage\"" 1.95.0 1
 run "$pkg
 rust-version = \"1.95.\"" 1.95.0 1
+run "$pkg
+  rust-version = '1.95'" 1.95.0 0
+run "$pkg
+rust-version = '1.96'" 1.95.0 1
+run "[workspace.package]
+rust-version = \"1.95\"
+$pkg
+rust-version = \"1.96\"" 1.95.0 1
+run "[workspace.package]
+rust-version = \"1.95\"
+$pkg
+rust-version.workspace = true" 1.95.0 1
+run "[workspace.package]
+rust-version = \"1.95\"
+$pkg
+rust-version = \"1.95\"" 1.95.0 0
 echo "ok"
