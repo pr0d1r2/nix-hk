@@ -28,7 +28,13 @@ minor() { printf '%s' "$1" | sed -n 's/^\([0-9][0-9]*\.[0-9][0-9]*\)\(\.[0-9][0-
 # indented and double- or single-quoted. `rust-version.workspace = true` does
 # not match, so an inherited value leaves `declared` empty.
 declared="$(awk '
-  /^[[:space:]]*\[/ { in_pkg = ($0 ~ /^[[:space:]]*\[[[:space:]]*("package"|package)[[:space:]]*\][[:space:]]*(#.*)?$/); next }
+  # Skip lines inside a multiline string (triple double or triple single quotes): not keys.
+  ml != "" { if (index($0, ml)) ml = ""; next }
+  { for (k = 1; k <= 2; k++) {
+      d = (k == 1) ? "\"\"\"" : "\047\047\047"
+      if (split($0, parts, d) % 2 == 0) { ml = d; break }
+  } }
+  /^[[:space:]]*\[/ { in_pkg =($0 ~ /^[[:space:]]*\[[[:space:]]*("package"|package)[[:space:]]*\][[:space:]]*(#.*)?$/); next }
   in_pkg && /^[[:space:]]*rust-version[[:space:]]*=/ {
     line = $0
     sub(/^[^=]*=[[:space:]]*/, "", line)

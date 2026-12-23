@@ -54,4 +54,14 @@ run "[ package ]
 rust-version = \"1.95\"" 1.95.0 0
 run "[\"package\"]
 rust-version = \"1.95\"" 1.95.0 0
+run "$pkg
+description = '''
+rust-version = \"1.95\"
+'''
+rust-version = \"1.96\"" 1.95.0 1
+run "$pkg
+description = \"\"\"
+rust-version = \"1.96\"
+\"\"\"
+rust-version = \"1.95\"" 1.95.0 0
 echo "ok"
