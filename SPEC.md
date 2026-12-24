@@ -179,7 +179,7 @@ T23|x|CI assert nixpkgs rev ≡ nixpkgs-lock rev. Tested local: both `9f78f44a` 
 T24|x|folded into T38 — asserting 1.95.x implies ≥ 1.88.0|V17,V31
 T25|x|`docs/RUNBOOK.md`: bump order, new-release flow, rustc moves, cache-failure triage|V22
 T26|x|itok migrate: drop rev `241313f4…`, 2 inputs, hk from nix-hk, `rust-version = "1.95"`, edition `2024`, **+ CI assert `rust-version` ≡ pinned rustc**. Gate = `scripts/check-rust-version.sh` (self-tested ∈ `lint`, `scripts/test-check-rust-version.sh`; exit 1 on absent/inherited/mismatched minor). itok repo ∉ this checkout ∴ itok-side edits (flake inputs, Cargo.toml, CI step calling the gate) ⊥ done here|V6,V32,I.consumer
-T27|x|microlith migrate: same, `rust-version = "1.95"`, **+ same CI assert**. Same gate as T26 (`scripts/check-rust-version.sh`, self-tested ∈ `lint`). microlith repo ∉ this checkout ∴ microlith-side edits (flake inputs, Cargo.toml, edition `2024`, CI step calling the gate) ⊥ done here|V6,V32,I.consumer
+T27|x|microlith migrate: same, `rust-version = "1.95"`, **+ same CI assert**. Gate ≠ T26: ⊥ `scripts/check-rust-version.sh`. microlith CI builds the default package, whose Nix assertion compares the literal `rust-version` with the pinned rustc minor (consumer commit `4df7789b`) ∴ `1.95.0` rejected against pinned rustc `1.95` (the script would accept it). microlith repo ∉ this checkout ∴ microlith-side edits (flake inputs, Cargo.toml, edition `2024`, Nix assertion) ⊥ done here|V6,V32,I.consumer
 T28|x|decided: declare 4 sys, CI/cache tier-1 3, `x86_64-darwin` tier-2 eval-only|V23,V24
 T33|x|eval-only job for x86_64-darwin. Local run: ∀ 4 sys eval clean|V24
 T34|x|README tier table: which sys cached, which built local|V25
