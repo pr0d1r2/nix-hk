@@ -6,7 +6,7 @@
 > what it may not, and what to check before trusting anything in this tree.
 <!-- hallucinogen:autonomy-disclaimer end -->
 
-[`hk`](https://hk.jdx.dev) 2.8.1 as a Nix flake, built against the same nixpkgs
+[`hk`](https://hk.jdx.dev) 2.18.0 as a Nix flake, built against the same nixpkgs
 the rest of the pr0d1r2 fleet pins, and served prebuilt from cachix.
 
 ## Why this repo exists
@@ -69,7 +69,7 @@ directly.
 
 ```
 nix build github:pr0d1r2/nix-hk#hk
-nix run   github:pr0d1r2/nix-hk#hk -- --version   # hk 2.8.1
+nix run   github:pr0d1r2/nix-hk#hk -- --version   # hk 2.18.0
 ```
 
 ## Bumping upstream
