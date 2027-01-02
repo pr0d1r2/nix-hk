@@ -58,8 +58,8 @@ jobs:
           got="$(./result/bin/hk --version)"
           echo "$got"
           case "$got" in
-            *2.8.1*) ;;
-            *) echo "::error::expected hk 2.8.1, got: $got" >&2; exit 1 ;;
+            *2.18.0*) ;;
+            *) echo "::error::expected hk 2.18.0, got: $got" >&2; exit 1 ;;
           esac
 
 
